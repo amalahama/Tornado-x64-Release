@@ -50,8 +50,8 @@ Welcome to the official public release repository for **Tornado x64**, a native 
 
 > **Prerequisite**: You must own an original copy of **Tornado** / **Operation Desert Storm** (`TORNADO.CD` data directory).
 
-1. Download **`Tornado-x64-v0.1-BETA.zip`** from the [Releases](https://github.com/amalahama/Tornado-x64-Release/releases) page.
-2. Extract **`TORNADOx64.exe`** and **`SDL2.dll`** into the root folder of your Tornado installation (the folder containing `TORNADO.CD`, or alongside `FLIGHT` / `DESERT` / `AMP`).
+1. Download **`Tornado-x64-v0.1-BETA.zip`** from the [Releases](https://github.com/amalahama/Tornado-x64-Release/releases) page (or via the **Releases** panel on the right).
+2. Extract **`TORNADOx64.exe`**, **`SDL2.dll`**, **`libc++.dll`**, and **`libunwind.dll`** into the root folder of your Tornado installation (the folder containing `TORNADO.CD`, or alongside `FLIGHT` / `DESERT` / `AMP`).
 3. Launch **`TORNADOx64.exe`**.
 4. Open **Preferences** in the AMP menu to select your Control Device (`JOYSTICK` / `KEYBOARD`), Throttle Axis, Rudder Axis, and aspect ratio.
 
