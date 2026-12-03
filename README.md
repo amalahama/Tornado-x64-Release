@@ -60,9 +60,11 @@ Welcome to the official public release repository for **Tornado x64**, a native 
 * **Joystick Buttons, POV Hat & Autopilot Parity**:
   * Full SDL2 support for joystick buttons 1–4 (trigger/fire, air-to-air weapon cycle, airbrakes/thrust reversers, maneuver flaps) and POV/coolie hat view switching (fixed edge-latch wiping when rudder pedals axis is mapped, and forced full SDL joystick capability flags).
   * Verified SVGA Tornado (`MODEL.ASM`) autopilot keyboard-vs-joystick behavior (`ALT_ACQUIRE`, `ALT_TF`, `HDG_ACQUIRE`, `AUTO_THROT`).
-* **Graphics Fixes**:
+* **Graphics, Views & Controls Fixes**:
   * Robust `.BT2` cockpit panel scaling across Tornado Gold, SVGA Tornado, and Hiuuz Hi-Res cockpit sets.
   * Fixed cannon tracer rendering parity with SVGA Tornado.
+  * Fixed side/interior cockpit camera views (`End` / `PgDn` / `Shift+End` / `Shift+PgDn` / POV Hat) so `RotateView()` rotates the 3D view matrix and horizon pitch/roll instead of facing forward.
+  * Fixed `P` pause toggle so pressing `P` again cleanly unpauses.
 
 ---
 
