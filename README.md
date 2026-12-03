@@ -4,7 +4,7 @@
 
 # Tornado x64 Release
 
-[![Release](https://img.shields.io/badge/Release-v0.1%20BETA-brightgreen.svg?style=for-the-badge)](https://github.com/amalahama/Tornado-x64-Release/releases)
+[![Release](https://img.shields.io/badge/Release-v0.2%20BETA-brightgreen.svg?style=for-the-badge)](https://github.com/amalahama/Tornado-x64-Release/releases)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20x64%20Native-blue.svg?style=for-the-badge)](https://github.com/amalahama/Tornado-x64-Release)
 [![Frame Rate](https://img.shields.io/badge/Frame%20Rate-Unlimited%20FPS-green.svg?style=for-the-badge)](https://github.com/amalahama/Tornado-x64-Release)
 [![Donate with PayPal](https://img.shields.io/badge/Donate-PayPal-00457C.svg?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/amalahama)
@@ -37,23 +37,46 @@ Welcome to the official public release repository for **Tornado x64**, a native 
   Runs directly on modern Windows systems using SDL2 without requiring DOSBox.
 * **Unlimited FPS & Jitter-Free Floating-Point Physics**:
   The simulation, attitude integration, cockpit instruments, and 3D world rendering run smoothly at your monitor's refresh rate with zero integer jitter while preserving original Tornado ballistics and gameplay parity.
-* **Multi-Device HOTAS & Rudder Pedals Support**:
-  Real DirectInput8 / SDL2 axis names across all connected controllers, sticks, throttles, and rudder pedals, configurable directly from the AMP Preferences menu.
+* **Multi-Device HOTAS, Buttons, POV Hat & Rudder Pedals Support**:
+  Real DirectInput8 / SDL2 axis names across all connected controllers, sticks, throttles, and rudder pedals, with automatic SDL2 support for primary/secondary buttons (fire, A2A weapons, airbrakes/reversers, maneuver flaps) and 4-way POV coolie hat view switching.
+* **Universal Cockpit `.BT2` Compatibility**:
+  Automatically scales cockpit panel sprites whether using original Tornado Gold (320×200), SVGA Tornado (800×600), or Hiuuz's Hi-Res Cockpit Panels.
 * **Dual-Theater Support**:
   Supports both **Tornado (European Theater)** and **Operation Desert Storm**.
-* **Authentic Audio**:
-  Built-in Roland MT-32 MIDI music and SoundBlaster digital SFX support.
+* **Authentic SoundBlaster & Roland MT-32 Audio**:
+  Locked SoundBlaster digital SFX + loop-smoothed engine audio, pre-recorded real OPL2/AdLib WAV effects, and clean lossless CM-32L/MT-32 music tracks unpacked automatically on first launch.
+
+---
+
+## What's New in v0.2 BETA
+
+* **Audio & Music Overhaul**:
+  * Locked SoundBlaster + Roland MT-32 audio path across all installations (independent of prior `TORNADO.CFG` / `SOUND.INF` state).
+  * Restored digitized SoundBlaster cockpit/cannon/engine WAV effects with crossfaded seamless jet engine loops (eliminating periodic loop clicks/pops).
+  * Replaced synthesized AdLib effects with digitized real OPL2 (`ADLIB.BIN`) WAV recordings, and replaced distorted MIDI synth playback with clean lossless CM-32L/MT-32 hardware-ROM tracks (`mt32_trk_01..19.dpcm`).
+* **External `assets_bundle.zlib`**:
+  * Removed the embedded bundle from `TORNADOx64.exe` and shipped `assets_bundle.zlib` externally alongside the executable.
+  * On first launch, `TORNADOx64.exe` searches for `assets_bundle.zlib` in the installation folder; if missing, it displays an error and exits cleanly, and if present, decompresses scenery and all audio assets into `RESOURCES\audio\` / `TORNADO.CD\ASSETSx64\`.
+* **Joystick Buttons, POV Hat & Autopilot Parity**:
+  * Full SDL2 support for joystick buttons 1–4 (trigger/fire, air-to-air weapon cycle, airbrakes/thrust reversers, maneuver flaps) and POV/coolie hat view switching (fixed edge-latch wiping when rudder pedals axis is mapped, and forced full SDL joystick capability flags).
+  * Verified SVGA Tornado (`MODEL.ASM`) autopilot keyboard-vs-joystick behavior (`ALT_ACQUIRE`, `ALT_TF`, `HDG_ACQUIRE`, `AUTO_THROT`).
+* **Graphics Fixes**:
+  * Robust `.BT2` cockpit panel scaling across Tornado Gold, SVGA Tornado, and Hiuuz Hi-Res cockpit sets.
+  * Fixed cannon tracer rendering parity with SVGA Tornado.
 
 ---
 
 ## Installation Instructions
 
-> **Prerequisite**: You must own an original copy of **Tornado** / **Operation Desert Storm** (`TORNADO.CD` data directory).
+> **Prerequisite**: You must own an original copy of **Tornado** / **Operation Desert Storm** (`GO.BAT` + `TORNADO.CD` data directory).
+>
+> **IMPORTANT**: **All extracted files must be placed in the exact same folder where `GO.BAT` is located.**
 
-1. Download **`Tornado-x64-v0.1-BETA.zip`** from the [Releases](https://github.com/amalahama/Tornado-x64-Release/releases) page (or via the **Releases** panel on the right).
-2. Extract **`TORNADOx64.exe`**, **`SDL2.dll`**, **`libc++.dll`**, and **`libunwind.dll`** into the root folder of your Tornado installation (the folder containing `TORNADO.CD`, or alongside `FLIGHT` / `DESERT` / `AMP`).
-3. Launch **`TORNADOx64.exe`**.
-4. Open **Preferences** in the AMP menu to select your Control Device (`JOYSTICK` / `KEYBOARD`), Throttle Axis, Rudder Axis, and aspect ratio.
+1. Download **`Tornado-x64-v0.2-BETA.zip`** from the [Releases](https://github.com/amalahama/Tornado-x64-Release/releases) page (or via the **Releases** panel on the right).
+2. Extract **`TORNADOx64.exe`**, **`assets_bundle.zlib`**, **`SDL2.dll`**, **`libc++.dll`**, and **`libunwind.dll`** directly into the **same folder where `GO.BAT` is located** (the root folder of your Tornado installation containing `GO.BAT` and `TORNADO.CD`).
+   * *Note:* **`assets_bundle.zlib`** must sit right next to **`TORNADOx64.exe`** (in the `GO.BAT` folder). On first execution, `TORNADOx64.exe` unpacks it and extracts all decompressed scenery and audio files into `RESOURCES\audio\` (under `TORNADO.CD\ASSETSx64\`). If `assets_bundle.zlib` is missing on first launch, the game will show an error and close.
+3. Launch **`TORNADOx64.exe`** from that folder.
+4. Open **Preferences** in the AMP menu to select your Control Device (`JOYSTICK` / `KEYBOARD`), Throttle Axis, Rudder Axis, and aspect ratio (`4:3` / `LANDSCAPE`). Joystick buttons and POV hat are handled automatically through SDL2.
 
 ---
 
@@ -63,8 +86,8 @@ This release also includes the **Hi-Res Cockpit Panels** (`EXTRAPAN.BT2`, `NAVIG
 
 To install them:
 
-1. Open the **`HIRES PANELS`** folder from the extracted `Tornado-x64-v0.1-BETA.zip` archive.
-2. Copy **`EXTRAPAN.BT2`**, **`NAVIGPAN.BT2`**, and **`PILOTPAN.BT2`** into your **`TORNADO.CD\FLIGHT\`** folder, overwriting the existing files when prompted (make a backup of the originals first if desired).
+1. Open the **`HIRES PANELS`** folder from the extracted `Tornado-x64-v0.2-BETA.zip` archive.
+2. Copy **`EXTRAPAN.BT2`**, **`NAVIGPAN.BT2`**, and **`PILOTPAN.BT2`** into your **`TORNADO.CD\FLIGHT\`** folder (inside the same Tornado root folder as `GO.BAT`), overwriting the existing files when prompted (make a backup of the originals first if desired).
 
 ### Credits
 * **Hi-Res Cockpit Panels**: Created by **[Hiuuz](https://github.com/Hiuuz)** — thank you for your awesome work!
