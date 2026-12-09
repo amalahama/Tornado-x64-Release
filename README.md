@@ -4,7 +4,7 @@
 
 # Tornado x64 Release
 
-[![Release](https://img.shields.io/badge/Release-v0.2%20BETA-brightgreen.svg?style=for-the-badge)](https://github.com/amalahama/Tornado-x64-Release/releases)
+[![Release](https://img.shields.io/badge/Release-v0.3%20BETA-brightgreen.svg?style=for-the-badge)](https://github.com/amalahama/Tornado-x64-Release/releases)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20x64%20Native-blue.svg?style=for-the-badge)](https://github.com/amalahama/Tornado-x64-Release)
 [![Frame Rate](https://img.shields.io/badge/Frame%20Rate-Unlimited%20FPS-green.svg?style=for-the-badge)](https://github.com/amalahama/Tornado-x64-Release)
 [![Donate with PayPal](https://img.shields.io/badge/Donate-PayPal-00457C.svg?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/amalahama)
@@ -35,6 +35,8 @@ Welcome to the official public release repository for **Tornado x64**, a native 
 
 * **Native 64-bit Windows Executable (`TORNADOx64.exe`)**:
   Runs directly on modern Windows systems using SDL2 without requiring DOSBox.
+* **Dual Flight Models — Legacy & 6-DoF AFM (`afm_config.json`)**:
+  Switch directly in AMP **Preferences** between Tornado's original **Legacy** flight model and the new **AFM** (6-DoF rigid-body aerodynamics with dynamic stores/fuel mass & inertia, wing sweep & flaps, PID autopilots, atmospheric wind/turbulence, and a true HUD Flight Path Marker), fully tunable via external `afm_config.json`.
 * **Unlimited FPS & Jitter-Free Floating-Point Physics**:
   The simulation, attitude integration, cockpit instruments, and 3D world rendering run smoothly at your monitor's refresh rate with zero integer jitter while preserving original Tornado ballistics and gameplay parity.
 * **Multi-Device HOTAS, Buttons, POV Hat & Rudder Pedals Support**:
@@ -48,7 +50,22 @@ Welcome to the official public release repository for **Tornado x64**, a native 
 
 ---
 
-## What's New in v0.2 BETA
+## What's New in v0.3 BETA
+
+* **Encapsulated 6-DoF Advanced Flight Model (AFM) & Preferences Switch**:
+  * Added a **Flight Model** selector row in the AMP **Preferences** screen (`Legacy` / `AFM`, stored as `FLIGHT_MODEL=` in `CONTROLS.INI`, plus CLI flags `--afm`, `--legacy-fm`, `--flight-model`).
+  * Externalized all aerodynamic tables, sweep/flaps coefficients, stores/hardpoints, autopilot PID gains, ILS guidance, and wind parameters in **`afm_config.json`**.
+* **Dynamic Stores, Fuel Gauge, Wing Sweep & Flaps**:
+  * Reads mission weapons/stores and fuel load across Tornado's 16 hardpoint slots, dynamically updating mass, inertias, and zero-lift drag (`CD0`) on weapon release, jettison, and fuel burn, while driving the cockpit fuel gauge indicator.
+  * Models wing sweep (`0°`, `45°`, `67°`) and flaps across the full speed and altitude envelope.
+* **Realistic HUD Flight Path Marker (FPM) & Boresight**:
+  * Displays true aerodynamic angle of attack (`alpha`) and sideslip/crosswind drift (`beta`) on the HUD FPM in AFM mode, plus a fixed aircraft boresight cross at the HUD datum.
+* **Full PID Autopilot Suite & ALT Readout Alignment**:
+  * Implements PID-controlled `ALT_ACQUIRE`, `ALT_TF` (Terrain Following), `HDG_ACQUIRE`, `AUTO_TRACK`, `AUTO_THROT`, and coupled `AUTO_APPROACH` (ILS glideslope + localizer), tuned to prevent altitude/TF pitch overshoot oscillations.
+* **Full-Envelope Atmospheric Wind, Turbulence & Crosswind ILS**:
+  * Active atmospheric wind across `0 .. Mach 2` (without Legacy's 227 kt fade-out cutoff), including gusts, directional veer, boundary-layer shear below 300 ft AGL, vertical gust turbulence, and ILS localizer crosswind crab integration.
+
+## Previously in v0.2 BETA
 
 * **Audio & Music Overhaul**:
   * Locked SoundBlaster + Roland MT-32 audio path across all installations (independent of prior `TORNADO.CFG` / `SOUND.INF` state).
@@ -74,11 +91,12 @@ Welcome to the official public release repository for **Tornado x64**, a native 
 >
 > **IMPORTANT**: **All extracted files must be placed in the exact same folder where `GO.BAT` is located.**
 
-1. Download **`Tornado-x64-v0.2-BETA.zip`** from the [Releases](https://github.com/amalahama/Tornado-x64-Release/releases) page (or via the **Releases** panel on the right).
-2. Extract **`TORNADOx64.exe`**, **`assets_bundle.zlib`**, **`SDL2.dll`**, **`libc++.dll`**, and **`libunwind.dll`** directly into the **same folder where `GO.BAT` is located** (the root folder of your Tornado installation containing `GO.BAT` and `TORNADO.CD`).
+1. Download **`Tornado-x64-v0.3-BETA.zip`** from the [Releases](https://github.com/amalahama/Tornado-x64-Release/releases) page (or via the **Releases** panel on the right).
+2. Extract **`TORNADOx64.exe`**, **`afm_config.json`**, **`assets_bundle.zlib`**, **`SDL2.dll`**, **`libc++.dll`**, and **`libunwind.dll`** directly into the **same folder where `GO.BAT` is located** (the root folder of your Tornado installation containing `GO.BAT` and `TORNADO.CD`).
    * *Note:* **`assets_bundle.zlib`** must sit right next to **`TORNADOx64.exe`** (in the `GO.BAT` folder). On first execution, `TORNADOx64.exe` unpacks it and extracts all decompressed scenery and audio files into `RESOURCES\audio\` (under `TORNADO.CD\ASSETSx64\`). If `assets_bundle.zlib` is missing on first launch, the game will show an error and close.
+   * *Note:* **`afm_config.json`** provides external aerodynamic, stores, PID autopilot, and wind tables for the **AFM** flight model.
 3. Launch **`TORNADOx64.exe`** from that folder.
-4. Open **Preferences** in the AMP menu to select your Control Device (`JOYSTICK` / `KEYBOARD`), Throttle Axis, Rudder Axis, and aspect ratio (`4:3` / `LANDSCAPE`). Joystick buttons and POV hat are handled automatically through SDL2.
+4. Open **Preferences** in the AMP menu to select your **Flight Model** (`Legacy` / `AFM`), Control Device (`JOYSTICK` / `KEYBOARD`), Throttle Axis, Rudder Axis, and aspect ratio (`4:3` / `LANDSCAPE`). Joystick buttons and POV hat are handled automatically through SDL2.
 
 ---
 
@@ -88,7 +106,7 @@ This release also includes the **Hi-Res Cockpit Panels** (`EXTRAPAN.BT2`, `NAVIG
 
 To install them:
 
-1. Open the **`HIRES PANELS`** folder from the extracted `Tornado-x64-v0.2-BETA.zip` archive.
+1. Open the **`HIRES PANELS`** folder from the extracted `Tornado-x64-v0.3-BETA.zip` archive.
 2. Copy **`EXTRAPAN.BT2`**, **`NAVIGPAN.BT2`**, and **`PILOTPAN.BT2`** into your **`TORNADO.CD\FLIGHT\`** folder (inside the same Tornado root folder as `GO.BAT`), overwriting the existing files when prompted (make a backup of the originals first if desired).
 
 ### Credits
