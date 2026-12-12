@@ -4,7 +4,7 @@
 
 # Tornado x64 Release
 
-[![Release](https://img.shields.io/badge/Release-v0.3%20BETA-brightgreen.svg?style=for-the-badge)](https://github.com/amalahama/Tornado-x64-Release/releases)
+[![Release](https://img.shields.io/badge/Release-v0.4%20BETA-brightgreen.svg?style=for-the-badge)](https://github.com/amalahama/Tornado-x64-Release/releases)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20x64%20Native-blue.svg?style=for-the-badge)](https://github.com/amalahama/Tornado-x64-Release)
 [![Frame Rate](https://img.shields.io/badge/Frame%20Rate-Unlimited%20FPS-green.svg?style=for-the-badge)](https://github.com/amalahama/Tornado-x64-Release)
 [![Donate with PayPal](https://img.shields.io/badge/Donate-PayPal-00457C.svg?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/amalahama)
@@ -50,7 +50,19 @@ Welcome to the official public release repository for **Tornado x64**, a native 
 
 ---
 
-## What's New in v0.3 BETA
+## What's New in v0.4 BETA
+
+* **AFM Rudder Polarity Parity (Ground & Air)**:
+  * Fixed the inverted rudder deflection polarity in AFM airborne flight laws so pressing right rudder yaws right consistently both on the runway (nosewheel steering) and in the air, matching Legacy `MODEL.ASM`.
+* **Pilot Cockpit Top View (`Home` / Coolie Hat Up)**:
+  * Restored the Pilot cockpit overhead look-up view (`VIEW_LOOKUP` / `PANEL_LOOKUP` with `ROTATE_VIEW_UP` and `FRAMEPAN.BT2` canopy framing).
+  * Matches lateral glance views (`End` / `PgDn`): holding `Home` (or Coolie Hat Up) while in Pilot view displays the overhead view for as long as held and snaps cleanly back to Pilot view on release, including full widescreen Landscape bottom-strip support.
+* **ILS Approach Middle Marker Audio (`MorseDashSound` / `MorseDotSound`)**:
+  * Fixed `UpdateAppProg()` so crossing the ILS middle marker (`3,000–4,000 ft` before touchdown) plays the authentic dash-dot Morse tone in sync with the flashing cockpit approach progress indicator lamp.
+* **AMP Preferences `Panel Lighting` (`Red` / `Green`) Persistence**:
+  * Fixed `NormalizeAndSyncTornadoCfg()` and `DosMachine::SyncAmpPrefsToRam()` overwriting `TORNADO.CFG` byte offset `+0x16` (AMP's `Panel Lighting` Red/Green setting) when saving joystick/rudder preferences, so `Red` / `Green` saved via `Save Preferences` persists properly across restarts.
+
+## Previously in v0.3 BETA
 
 * **Encapsulated 6-DoF Advanced Flight Model (AFM) & Preferences Switch**:
   * Added a **Flight Model** selector row in the AMP **Preferences** screen (`Legacy` / `AFM`, stored as `FLIGHT_MODEL=` in `CONTROLS.INI`, plus CLI flags `--afm`, `--legacy-fm`, `--flight-model`).
@@ -91,7 +103,7 @@ Welcome to the official public release repository for **Tornado x64**, a native 
 >
 > **IMPORTANT**: **All extracted files must be placed in the exact same folder where `GO.BAT` is located.**
 
-1. Download **`Tornado-x64-v0.3-BETA.zip`** from the [Releases](https://github.com/amalahama/Tornado-x64-Release/releases) page (or via the **Releases** panel on the right).
+1. Download **`Tornado-x64-v0.4-BETA.zip`** from the [Releases](https://github.com/amalahama/Tornado-x64-Release/releases) page (or via the **Releases** panel on the right).
 2. Extract **`TORNADOx64.exe`**, **`afm_config.json`**, **`assets_bundle.zlib`**, **`SDL2.dll`**, **`libc++.dll`**, and **`libunwind.dll`** directly into the **same folder where `GO.BAT` is located** (the root folder of your Tornado installation containing `GO.BAT` and `TORNADO.CD`).
    * *Note:* **`assets_bundle.zlib`** must sit right next to **`TORNADOx64.exe`** (in the `GO.BAT` folder). On first execution, `TORNADOx64.exe` unpacks it and extracts all decompressed scenery and audio files into `RESOURCES\audio\` (under `TORNADO.CD\ASSETSx64\`). If `assets_bundle.zlib` is missing on first launch, the game will show an error and close.
    * *Note:* **`afm_config.json`** provides external aerodynamic, stores, PID autopilot, and wind tables for the **AFM** flight model.
@@ -106,7 +118,7 @@ This release also includes the **Hi-Res Cockpit Panels** (`EXTRAPAN.BT2`, `NAVIG
 
 To install them:
 
-1. Open the **`HIRES PANELS`** folder from the extracted `Tornado-x64-v0.3-BETA.zip` archive.
+1. Open the **`HIRES PANELS`** folder from the extracted `Tornado-x64-v0.4-BETA.zip` archive.
 2. Copy **`EXTRAPAN.BT2`**, **`NAVIGPAN.BT2`**, and **`PILOTPAN.BT2`** into your **`TORNADO.CD\FLIGHT\`** folder (inside the same Tornado root folder as `GO.BAT`), overwriting the existing files when prompted (make a backup of the originals first if desired).
 
 ### Credits
